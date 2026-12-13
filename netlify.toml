@@ -1,0 +1,17 @@
+# Netlify builds Rooted with its Next.js runtime (installed automatically).
+# Settings that differ per site (Supabase project, site URL, keys) live in the
+# Netlify UI under Project configuration → Environment variables, never here.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # The end-to-end test browsers are not needed to build the site.
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
+
+# Netlify's Next.js runtime turns server pages, route handlers and proxy.ts into
+# functions. Uploaded (non-git) builds do not add it on their own, so it is named
+# here. Unpinned on purpose: Netlify keeps it current.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

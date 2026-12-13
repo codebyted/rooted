@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/build-android.mjs. Rebuild instead of editing. -->
+<resources>
+    <string name="appName" translatable="false">Rooted</string>
+</resources>

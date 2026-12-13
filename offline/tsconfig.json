@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "paths": {
+      "@/app/actions/*": ["./src/actions/*"],
+      "@/lib/env": ["./src/shims/env.ts"],
+      "@/lib/supabase/client": ["./src/shims/empty.ts"],
+      "next/link": ["./src/shims/link.tsx"],
+      "next/navigation": ["./src/shims/navigation.ts"],
+      "server-only": ["./src/shims/empty.ts"],
+      "@offline/*": ["./src/*"],
+      "@/*": ["../*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts", "../next-env.d.ts", "../tests/offline/**/*.ts"]
+}

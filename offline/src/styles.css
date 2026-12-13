@@ -1,0 +1,12 @@
+@import "../../app/globals.css";
+
+/* Tailwind scans these folders for class names; the shared components live outside offline/. */
+@source "../../components";
+@source "../../lib";
+@source "./";
+
+/* Next.js sets these through next/font. The offline app bundles the same fonts. */
+:root {
+  --font-inter: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-lora: "Lora Variable", Georgia, ui-serif, serif;
+}

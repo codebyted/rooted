@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_app_for_link">No app on this phone can open that link.</string>
+    <string name="no_app_for_file">No app on this phone can pick a file.</string>
+    <string name="no_app_for_save">No app on this phone can save files.</string>
+    <string name="saved">Backup saved.</string>
+    <string name="save_failed">Couldn\'t save the file. Try another place.</string>
+</resources>

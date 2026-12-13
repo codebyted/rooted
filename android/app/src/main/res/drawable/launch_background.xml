@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown while the app starts on Android 11 and older (newer versions draw their own splash). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/cream" />
+    <item
+        android:width="128dp"
+        android:height="128dp"
+        android:drawable="@drawable/splash"
+        android:gravity="center" />
+</layer-list>

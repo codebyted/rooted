@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds install beside the release app, so they get their own name. -->
+<resources>
+    <string name="appName" translatable="false">Rooted (dev)</string>
+</resources>
