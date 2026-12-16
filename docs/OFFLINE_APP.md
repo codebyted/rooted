@@ -94,7 +94,9 @@ To try the app in a browser while working on it: `npm run offline:dev` (port 517
 
 iPhones cannot install APKs, and an App Store app needs a Mac and a paid Apple developer
 account. Instead, `offline/dist` is put on any static host over HTTPS (`_headers` and
-`_redirects` are for Netlify). The person then:
+`_redirects` are for Netlify). It is live at https://rooted-offline.netlify.app (Netlify site
+`rooted-offline`). To update it, copy `offline/dist` to a folder outside the project, add a
+`netlify.toml` with `publish = "."`, and deploy from there. The person then:
 
 1. Opens the link in Safari.
 2. Taps Share, then Add to Home Screen.
