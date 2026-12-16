@@ -1,5 +1,5 @@
 import { useRef, useState, useTransition } from "react";
-import { Upload } from "lucide-react";
+import { Share, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,6 +8,7 @@ import { AuthShell } from "@/components/shared/auth-shell";
 import type { Translation } from "@/lib/bible/provider";
 import { cn } from "@/lib/utils";
 import { createProfile, restoreBackup } from "@offline/data/setup";
+import { shouldInstallFirst } from "@offline/platform";
 
 const clean = (value: string) => value.replace(/\D/g, "").slice(0, 6);
 
@@ -21,6 +22,7 @@ export function Welcome({ translations, onDone }: { translations: Translation[];
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const fileInput = useRef<HTMLInputElement>(null);
+  const [installFirst] = useState(shouldInstallFirst);
 
   return (
     <AuthShell>
@@ -43,6 +45,22 @@ export function Welcome({ translations, onDone }: { translations: Translation[];
           });
         }}
       >
+        {installFirst ? (
+          <div role="note" className="space-y-2 rounded-xl border border-forest/30 bg-sage-soft/60 p-4 text-sm">
+            <p className="font-medium">Add Rooted to your Home Screen first</p>
+            <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
+              <li>
+                Tap the Share button <Share className="inline size-4 align-text-bottom" aria-label="Share" /> in Safari.
+              </li>
+              <li>
+                Choose <span className="font-medium text-foreground">Add to Home Screen</span>, then Add.
+              </li>
+              <li>Open Rooted from your Home Screen and set it up there.</li>
+            </ol>
+            <p className="text-muted-foreground">It then works without internet. Anything set up here in Safari stays in Safari.</p>
+          </div>
+        ) : null}
+
         <div className="space-y-2">
           <p className="eyebrow">Welcome</p>
           <h1 className="text-[2rem] leading-tight font-semibold">Let&apos;s set up Rooted</h1>

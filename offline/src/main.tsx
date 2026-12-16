@@ -6,6 +6,7 @@ import "@fontsource-variable/lora/wght-italic.css";
 import "./styles.css";
 import { Toaster } from "@/components/ui/sonner";
 import { App } from "@offline/app";
+import { registerServiceWorker } from "@offline/pwa";
 
 // Ask the system to keep this app's storage even when the phone runs low on space.
 void navigator.storage?.persist?.().catch(() => undefined);
@@ -16,3 +17,5 @@ createRoot(document.getElementById("root")!).render(
     <Toaster />
   </StrictMode>,
 );
+
+registerServiceWorker();

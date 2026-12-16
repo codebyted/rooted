@@ -4,6 +4,7 @@ import type { Habit, Profile } from "@offline/db/types";
 import { getReference, getTranslations } from "@offline/data/content";
 import { getProfile, isValidPin, pinFields, saveProfile } from "@offline/data/profile";
 import { refreshAll } from "@offline/data/live";
+import { isAppleMobile } from "@offline/platform";
 
 export interface SetupInput {
   fullName: string;
@@ -126,12 +127,27 @@ export async function eraseEverything(): Promise<void> {
   await replaceAll({});
 }
 
-/** Saves a file: through the Android app when running inside it, otherwise as a browser download. */
-export function saveFile(fileName: string, mimeType: string, content: string): void {
+/**
+ * Saves a file: through the Android app when running inside it, through the share sheet on an
+ * iPhone or iPad (it offers "Save to Files"), otherwise as a browser download.
+ */
+export async function saveFile(fileName: string, mimeType: string, content: string): Promise<void> {
   const bridge = (window as unknown as { RootedAndroid?: { saveFile(name: string, type: string, content: string): void } }).RootedAndroid;
   if (bridge) {
     bridge.saveFile(fileName, mimeType, content);
     return;
+  }
+  if (isAppleMobile()) {
+    const file = new File([content], fileName, { type: mimeType });
+    if (navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] });
+        return;
+      } catch (error) {
+        // Closing the share sheet is a choice, not a failure. Anything else falls back to a download.
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
   }
   const url = URL.createObjectURL(new Blob([content], { type: mimeType }));
   const link = document.createElement("a");

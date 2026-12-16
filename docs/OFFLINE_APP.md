@@ -1,7 +1,9 @@
-# Offline app (Android APK)
+# Offline app (Android APK and iPhone web app)
 
 The Android app is a complete, offline Rooted. It needs no server, no account and no internet
-connection, so it costs nothing to run and can be sent to anyone as a single APK file. Each
+connection, so it costs nothing to run and can be sent to anyone as a single APK file. The same
+build also installs on an iPhone or iPad from Safari as a web app that works offline (see
+[iPhone and iPad](#iphone-and-ipad)). Each
 phone keeps its own data. Community features (groups, shared prayer, leadership rotation)
 need a server and are shown as "coming with sync".
 
@@ -44,6 +46,12 @@ need a server and are shown as "coming with sync".
   `https://appassets.androidplatform.net` (a name reserved for app content) and answers every
   other request with an error. `npm run android:build` builds `offline/`, copies it into
   `android/app/src/main/assets/site/`, and builds the signed APK.
+- **Web app.** `offline/public/manifest.webmanifest` and the icons make it installable. At
+  build time `offline/sw-plugin.ts` writes `dist/sw.js` from `offline/service-worker.js`, with
+  every built file and a hash of its content. The service worker downloads them all on first
+  visit (about 10 MB) and answers from the device afterwards; every page address gets
+  `index.html`. An update downloads only changed files, and the app offers an Update button.
+  The Android app does not register the service worker (`offline/src/pwa.ts`).
 
 ## Privacy and security
 
@@ -82,6 +90,30 @@ signed with the same key in `android/keystore/`; **back that folder up**.
 
 To try the app in a browser while working on it: `npm run offline:dev` (port 5173).
 
+## iPhone and iPad
+
+iPhones cannot install APKs, and an App Store app needs a Mac and a paid Apple developer
+account. Instead, `offline/dist` is put on any static host over HTTPS (`_headers` and
+`_redirects` are for Netlify). The person then:
+
+1. Opens the link in Safari.
+2. Taps Share, then Add to Home Screen.
+3. Opens Rooted from the Home Screen and sets it up there. From then on it works with no
+   internet.
+
+Things that differ from Android:
+
+- iOS keeps a Home Screen app's data apart from Safari's. The welcome screen tells Safari users
+  to add Rooted to the Home Screen before setting it up.
+- Removing Rooted from the Home Screen deletes its data. The profile page says so on iPhone and
+  iPad. Save a backup first.
+- Save a backup opens the share sheet, which offers Save to Files. If sharing is not available
+  it falls back to a download.
+- Home Screen web apps are not subject to Safari's seven-day storage limit. iOS may still clear
+  data when the phone runs very low on space, so backups matter.
+- The host sees that the files were downloaded, as with any website. Nothing the person writes
+  is sent anywhere.
+
 ## Testing
 
 - Unit tests (`tests/offline/offline-logic.test.ts`): streaks, Bible search matching, backup
@@ -93,6 +125,12 @@ To try the app in a browser while working on it: `npm run offline:dev` (port 517
 - On an Android emulator in airplane mode, with the release APK: first launch and setup,
   home, Bible, More, profile, saving a backup through Android's save screen, erasing the app
   data and restoring the backup, PIN lock and unlock, and re-lock after 66 s in the background.
+- Web app (`tests/offline/pwa.test.ts`): iPhone and iPad detection, the install hint, and the
+  service worker's file list. In Chromium with all outside requests blocked: the service worker
+  caches all 167 files; reload, a deep link to a chapter and search work offline; a new build is
+  offered and Update reloads with the data kept. With an emulated iPhone: the install hint shows
+  in Safari and not from the Home Screen, and the backup warning shows. Not yet tried on a real
+  iPhone.
 
 ## What comes with sync
 

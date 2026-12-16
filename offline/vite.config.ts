@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { serviceWorker } from "./sw-plugin";
 
 // The offline app reuses Rooted's components and helpers from the project root. Imports
 // that only make sense on the server are pointed at offline versions with the same
@@ -13,7 +14,7 @@ export default defineConfig({
   root: here("."),
   base: "/",
   publicDir: here("public"),
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), serviceWorker(here("service-worker.js"))],
   resolve: {
     alias: [
       { find: /^@\/app\/actions\/(.*)$/, replacement: here("src/actions/$1.ts") },

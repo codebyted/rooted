@@ -23,5 +23,5 @@
       "@/*": ["../*"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts", "../next-env.d.ts", "../tests/offline/**/*.ts"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts", "sw-plugin.ts","../next-env.d.ts", "../tests/offline/**/*.ts"]
 }

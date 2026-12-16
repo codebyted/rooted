@@ -23,6 +23,7 @@ to the live Supabase database, and covered by tests.
 | Email and push reminders | Done | integration `delivery`; unit `notifications`; DB test (queue); e2e `notifications` |
 | Installable app (Android, iPhone, iPad, desktop) | Done | e2e `notifications` (manifest, service worker), `mobile` (iPhone home screen steps) |
 | Android app (offline APK, 13 December 2026) | Done | Unit `tests/offline` (20 tests); Playwright smoke test of the built offline app with all outside requests blocked; on an emulator in airplane mode: no permissions, setup, every main page, backup save, erase and restore, PIN lock, unlock and re-lock after 66 s in the background. See [OFFLINE_APP.md](OFFLINE_APP.md) |
+| iPhone and iPad web app (offline, 16 December 2026) | Built; not yet hosted or tried on a real iPhone | `tests/offline/pwa.test.ts` (6 tests); Chromium with outside requests blocked: install, all 167 files cached, offline reload, deep link and search, update prompt; emulated iPhone install hint and backup warning. See [OFFLINE_APP.md](OFFLINE_APP.md#iphone-and-ipad) |
 | Android app (earlier online build, own web view) | Replaced by the offline APK | Kept in history: launch without Chrome, sign-in, verified app links |
 | Administration | Done | e2e `admin`, `admin-groups`; integration `privacy`, `write-paths` |
 | Navigation (mobile bottom bar and More, desktop sidebar, admin navigation) | Done | e2e `member`, `mobile`, `admin` |

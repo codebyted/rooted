@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Built output of the offline app, its copy inside the Android app, and the APK folder.
+    "offline/dist/**",
+    "android/**",
+    "dist/**",
   ]),
 ]);
 

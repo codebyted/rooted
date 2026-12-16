@@ -21,6 +21,7 @@ import { useLive } from "@offline/data/live";
 import { getViewer } from "@offline/data/profile";
 import { getTranslations } from "@offline/data/content";
 import { backupJson, restoreBackup, saveFile, setName, setPin, setTranslation } from "@offline/data/setup";
+import { isAppleMobile } from "@offline/platform";
 import { PinFields } from "@offline/ui/pin-fields";
 import { useTitle } from "@offline/ui/title";
 
@@ -176,8 +177,13 @@ function BackupSection() {
     <section className="surface space-y-3 p-5 sm:p-7" aria-labelledby="backup-heading">
       <h2 id="backup-heading" className="text-lg font-semibold">Backup</h2>
       <p className="text-sm text-muted-foreground">
-        Save everything to a file you can keep in Google Drive, email to yourself, or move to a new phone. Restoring a backup replaces what is on this phone.
+        Save everything to a file you can keep in Google Drive or iCloud Drive, email to yourself, or move to a new phone. Restoring a backup replaces what is on this phone.
       </p>
+      {isAppleMobile() ? (
+        <p className="text-sm text-muted-foreground">
+          On iPhone and iPad, removing Rooted from the Home Screen deletes everything in it. Save a backup first.
+        </p>
+      ) : null}
       <div className="flex flex-wrap gap-2">
         <Button
           disabled={busy}
@@ -185,7 +191,7 @@ function BackupSection() {
             start(async () => {
               try {
                 const { fileName, json } = await backupJson();
-                saveFile(fileName, "application/json", json);
+                await saveFile(fileName, "application/json", json);
               } catch (error) {
                 toast.error(message(error));
               }
